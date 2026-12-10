@@ -135,10 +135,10 @@ def test_the_cast_request_bytes_are_pinned():
     plant = load_schema(DATA / "plant.yaml")
     episode = _known_episode(KNOWN)
     assert _rendered(plant, episode) == (
-        "a6dd55b687b178e21ee9bbcef469e5db1ab18c12b777e88e3ccab9f418dd2c88"
+        "7a3a62cf667315430475abb5f292721a733781862dfa56f65f46f88900f619ab"
     )
     assert _rendered(plant, episode, SelectionConfig(max_elements=3)) == (
-        "ec5bb54d48f93dd5c37064e1d45f1580a62bbaad2c20215cec91da5ddd544f38"
+        "d1d4815e1b017dabe5d3d00998b8bac1a044e4438d32865be55d984422de9958"
     )
 
 

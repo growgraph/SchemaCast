@@ -1,0 +1,3 @@
+# Grafeo, embedded: one database file, no server. Writes upsert by identity.
+db_type: grafeo
+path: db/graph.grafeo

@@ -57,7 +57,7 @@ from graflo.architecture.schema.key_contract import (
     key_contract,
     key_status,
 )
-from graflo.architecture.schema.vertex import Field as SchemaField
+from graflo.architecture.schema.vertex import Property as SchemaProperty
 from graflo.link.records import (
     PartialRecord,
     RecordGraph,
@@ -379,7 +379,7 @@ class _Checker:
     def props(
         self,
         wire_props: list[WireProp],
-        fields: dict[str, SchemaField],
+        fields: dict[str, SchemaProperty],
         owner: str,
         path: str,
         ref: str | None,
@@ -506,7 +506,7 @@ class _Checker:
                 path,
                 wv.ref,
                 near=span,
-                keys=key_contract(vertex).key_fields,
+                keys=key_contract(vertex).key_properties,
             )
             if span is None:
                 self.find(

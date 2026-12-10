@@ -43,8 +43,10 @@ RULES = """\
   TYPES writes the pattern `(Source)-[RELATION]->(Target)`.
 - Give a property only when the text states its value; never guess or infer
   one. Write a number as a plain number (1250, not 1,250), in the unit shown
-  in [brackets] if there is one; a date as ISO 8601 (2024-03-04, or 2024-03 or
-  2024 when the text gives no more). The `quote` keeps the text as written.
+  in [brackets] if there is one. Write a DATE as ISO 8601, as precise as the
+  text gives it (2024-03-04, 2024-03 or 2024); a DATETIME only when the text
+  gives the day (2024-03-04 or 2024-03-04T18:00). The `quote` keeps the text
+  as written.
   Give the `id:` properties of a vertex whenever the text states them.
 - An entity the text names without its key is still a vertex of its type:
   give no key rather than leave the entity out.
@@ -101,7 +103,7 @@ def known_refs(known: Sequence[KnownEntity], slice_: Schema) -> dict[str, KnownE
             continue
         contract = key_contract(config[entity.vertex_type])
         if contract.source == "stated" and set(entity.key) == set(
-            contract.identity_fields
+            contract.identity_properties
         ):
             usable.append(entity)
     usable.sort(

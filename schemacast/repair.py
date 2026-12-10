@@ -39,8 +39,9 @@ GUIDANCE: dict[FindingKind, str] = {
     "coercion": (
         "Write each value so it fits the property's type: a plain number for INT and "
         "FLOAT (1250, not 1,250), true or false for BOOL, an ISO 8601 date for "
-        "DATETIME (2024-03-04, or 2024-03 or 2024 when the text gives no more). Leave "
-        "the property out if the text does not state it."
+        "DATETIME (2024-03-04), and for DATE as precise as the text gives it (2024-03-04, "
+        "2024-03 or 2024). Leave the property out if the text does not state it, or "
+        "gives a DATETIME only to the month or year."
     ),
     "value_not_in_quote": (
         "The value must be the one its `quote` states: the same digits, and the same "

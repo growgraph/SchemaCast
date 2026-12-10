@@ -1,6 +1,6 @@
 # Installation
 
-SchemaCast needs Python 3.11 or later and graflo 1.27.5 or later.
+SchemaCast needs Python 3.12 or later and graflo 1.27.5 or later.
 
 ```bash
 uv add schemacast        # or: pip install schemacast

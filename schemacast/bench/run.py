@@ -215,9 +215,9 @@ def pick_item(
     """The pick input for a cast episode's staged mentions the case gives
     candidates for, and the expected key per mention ref."""
     from graflo.link.records import (
-        AttributeCheck,
         CandidateHit,
         EntityCandidate,
+        PropertyCheck,
         StagedCandidates,
     )
     from graflo.link.resolve import resolve_records
@@ -245,7 +245,7 @@ def pick_item(
                 )
                 for hit in item.lanes
             ],
-            attributes=[AttributeCheck(**a.model_dump()) for a in item.attributes],
+            properties=[PropertyCheck(**a.model_dump()) for a in item.properties],
         )
 
     staged = []

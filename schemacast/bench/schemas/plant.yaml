@@ -72,7 +72,7 @@ core_schema:
             relation: OPERATES
             properties:
             -   name: since
-                type: DATETIME
+                type: DATE
         -   source: Person
             target: Person
             relation: SUPERVISES

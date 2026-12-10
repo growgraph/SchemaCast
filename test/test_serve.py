@@ -176,10 +176,11 @@ def test_a_compact_schema_is_served_like_a_graflo_one(make_service):
     import json
     from pathlib import Path
 
+    from graflo.architecture.evolution.layout import layout_payload
     from graflo.interop.compact import to_compact
 
     from schemacast.episode import read_episodes
-    from schemacast.schema_io import load_schema
+    from schemacast.schema_io import load_schema, schema_from_mapping
 
     tickets = Path(__file__).parents[1] / "examples" / "tickets"
     replies = json.loads((DATA / "tickets_replies.json").read_text(encoding="utf-8"))
@@ -196,4 +197,10 @@ def test_a_compact_schema_is_served_like_a_graflo_one(make_service):
         response = service.post("/cast", json=body, headers=AUTH)
         assert response.status_code == 200, response.text
         graphs.append(response.json()["graph"])
-    assert graphs[0] == graphs[1]
+
+    def written(graph: dict) -> tuple[dict, dict]:
+        """The graph, and its schema in written order: the notation sorts."""
+        schema = schema_from_mapping(graph.pop("schema"))
+        return graph, layout_payload(schema, schema.to_minimal_canonical_dict())
+
+    assert written(graphs[0]) == written(graphs[1])

@@ -11,8 +11,8 @@ from graflo.architecture.schema.core import CoreSchema
 from graflo.architecture.schema.document import Schema
 from graflo.architecture.schema.edge import Edge, EdgeConfig
 from graflo.architecture.schema.metadata import GraphMetadata
-from graflo.architecture.schema.semantics import FieldSemantics, Semantics
-from graflo.architecture.schema.vertex import Field, Vertex, VertexConfig
+from graflo.architecture.schema.semantics import PropertySemantics, Semantics
+from graflo.architecture.schema.vertex import Property, Vertex, VertexConfig
 
 from schemacast.schema_io import load_schema
 from schemacast.select import (
@@ -38,25 +38,27 @@ def large():
             name="Machine",
             semantics=Semantics(synonyms=["station"]),
             properties=[
-                Field(name="serial", type="string"),
-                Field(name="power", type="float", semantics=FieldSemantics(unit="kW")),
-                Field(
+                Property(name="serial", type="string"),
+                Property(
+                    name="power", type="float", semantics=PropertySemantics(unit="kW")
+                ),
+                Property(
                     name="service_interval",
                     type="int",
-                    semantics=FieldSemantics(unit="day"),
+                    semantics=PropertySemantics(unit="day"),
                 ),
             ],
             identity=["serial"],
         ),
         Vertex(
             name="Person",
-            properties=[Field(name="email", type="string")],
+            properties=[Property(name="email", type="string")],
             identity=["email"],
         ),
         Vertex(
             name="PLC",
             description="Programmable logic controller of a machine.",
-            properties=[Field(name="firmware", type="string")],
+            properties=[Property(name="firmware", type="string")],
             identity=["firmware"],
         ),
     ]
@@ -65,7 +67,7 @@ def large():
             name=f"Ledger{i:02d}",
             description=f"Accounting ledger number {i}.",
             semantics=Semantics(synonyms=["ledger"]),
-            properties=[Field(name=f"code{j}", type="string") for j in range(6)],
+            properties=[Property(name=f"code{j}", type="string") for j in range(6)],
             identity=["code0"],
         )
         for i in range(40)

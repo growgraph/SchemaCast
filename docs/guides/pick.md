@@ -61,7 +61,7 @@ Each line of `pick.jsonl` is one episode:
               "candidates": [{"vertex_type": "Customer", "key": {"account": "ACC-31"},
                               "label": "Jo Andersson",
                               "lanes": [{"lane": "relation", "relation": "RAISED", "anchor": "t"}],
-                              "attributes": [{"field": "email", "level": "unknown", "exclusive": true}]}]}],
+                              "properties": [{"name": "email", "level": "unknown", "exclusive": true}]}]}],
   "entities": [{"vertex_type": "Agent", "key": {"handle": "kim"},
                 "lanes": [{"lane": "metadata", "role": "speaker"}]}],
   "graph": {…}

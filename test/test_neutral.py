@@ -139,13 +139,15 @@ def test_the_schema_travels_in_the_compact_notation_when_it_fits(cast, tmp_path)
     manifest = json.loads((out / "bundle.json").read_text())
     assert manifest["schema_notation"] == "compact"
     import yaml
+    from graflo.architecture.evolution.layout import layout_payload
     from graflo.interop.compact import from_compact
 
+    def written(schema):
+        return layout_payload(schema, schema.to_minimal_canonical_dict())
+
     schema = from_compact(yaml.safe_load((out / "schema.yaml").read_text()))
-    assert (
-        schema.to_minimal_canonical_dict()
-        == cast.output.graph_schema.to_minimal_canonical_dict()
-    )
+    # The notation writes types and relations sorted.
+    assert written(schema) == written(cast.output.graph_schema)
 
 
 def test_a_schema_beyond_the_notation_travels_as_graflo_yaml():

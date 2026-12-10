@@ -57,7 +57,8 @@ Every property should have a `type`. Values are coerced to it before writing:
 | `INT`, `UINT` | integers, integral floats, digit strings; not `1,000` |
 | `FLOAT`, `DOUBLE` | numbers and numeric strings |
 | `BOOL` | `true`/`false`, `yes`/`no`, `1`/`0` |
-| `DATETIME` | ISO 8601, kept as a string; `2024` and `2024-03` stay partial |
+| `DATETIME` | ISO 8601 date or date-time, kept as a string; not `2024` or `2024-03` |
+| `DATE` | ISO 8601 date at year, month or day precision: `2024`, `2024-03`, `2024-03-04` |
 | `STRING` | anything, stripped |
 | `LIST` | a list, or a single value, each item coerced |
 

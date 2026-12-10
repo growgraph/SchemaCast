@@ -53,7 +53,7 @@ core_schema:
             relation: OPERATES
             properties:
             -   name: since
-                type: DATETIME
+                type: DATE
         -   source: WorkOrder
             target: Machine
             relation: CONCERNS

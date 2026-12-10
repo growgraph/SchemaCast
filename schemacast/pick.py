@@ -259,17 +259,17 @@ def _input_order(candidate: EntityCandidate) -> tuple[int, str, str, str]:
 
 
 def _canonical(candidate: EntityCandidate) -> EntityCandidate:
-    """*candidate* with its lanes in rank order and its checks by field."""
+    """*candidate* with its lanes in rank order and its checks by property."""
     lanes: list[CandidateHit] = []
     for hit in sorted(
         candidate.lanes, key=lambda h: (LANE_RANK[h.lane], h.model_dump_json())
     ):
         if hit not in lanes:
             lanes.append(hit)
-    attributes = sorted(
-        candidate.attributes, key=lambda a: (a.field, a.level, a.exclusive)
+    properties = sorted(
+        candidate.properties, key=lambda a: (a.name, a.level, a.exclusive)
     )
-    return candidate.model_copy(update={"lanes": lanes, "attributes": attributes})
+    return candidate.model_copy(update={"lanes": lanes, "properties": properties})
 
 
 def offers(item: PickItem) -> list[_Offer]:
@@ -409,9 +409,9 @@ def _describe(candidate: EntityCandidate, graph: RecordGraph | None) -> tuple[st
     key = ", ".join(f"{k}={_scalar(v)}" for k, v in sorted(candidate.key.items()))
     name = f"{_scalar(candidate.label)} " if candidate.label is not None else ""
     found = ", ".join(_hit(hit, graph) for hit in candidate.lanes)
-    if candidate.attributes:
+    if candidate.properties:
         checks = ", ".join(
-            f"{check.field} {_LEVEL[check.level]}" for check in candidate.attributes
+            f"{check.name} {_LEVEL[check.level]}" for check in candidate.properties
         )
         found += f"; stated {checks}"
     return f"{name}({candidate.vertex_type}; {key})", found

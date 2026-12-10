@@ -53,14 +53,15 @@ prints it):
 ```text
 note-1  Company   'Brightline, a payments company in Austin'
 note-1  name      'Brightline'
-note-1  sector    'payments company'
 note-1  city      'Austin'
+note-1  sector    'payments company'
 note-1  Company   'Oakfield'
-note-1  name      'Oakfield'
 note-1  ACQUIRED  'Brightline, a payments company in Austin, acquired Oakfield for $40 million.'
 note-1  price     '$40 million'
 note-4  Person    'Raj Patel'
+note-4  name      'Raj Patel'
 note-4  Company   'Westpeak'
+note-4  name      'Westpeak'
 note-4  CEO_OF    'Raj Patel is not the CEO of Westpeak'  denied
 ```
 

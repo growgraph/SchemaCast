@@ -61,7 +61,7 @@ def test_the_expected_graph_is_in_the_text(case: BenchCase):
             gold_vertices(graph, case.schema_, text, context)  # values
             for handle, vertex in graph.vertices.items():
                 assert locate(vertex.quote, text), (episode.source_id, handle)
-                identity = key_contract(config[vertex.type]).key_fields
+                identity = key_contract(config[vertex.type]).key_properties
                 for name, prop in vertex.props.items():
                     source = text
                     if prop.context is not None:

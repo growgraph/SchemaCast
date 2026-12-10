@@ -37,8 +37,8 @@ uv run schemacast cast --schema examples/tickets/schema.yaml \
     --episodes examples/tickets/episodes.jsonl --out out/tickets
 ```
 
-Write it to a database too with `--db examples/connections/neo4j.yaml`, or to files with
-`--db examples/connections/file-backend.yaml`.
+Write it to a database too with `--db examples/connections/neo4j.yaml`, or to an embedded
+Grafeo file with `--db examples/connections/grafeo.yaml`.
 
 Link what stays staged. `pick.jsonl` is the input graflo's candidate gathering would give for a
 database where two accounts share `jo.park@example.com`; one call picks one or none:
