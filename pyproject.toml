@@ -50,7 +50,7 @@ license = "Apache-2.0"
 name = "schemacast"
 readme = "README.md"
 requires-python = ">=3.12"
-version = "0.4.1"
+version = "0.5.0"
 
 [project.optional-dependencies]
 # Reserved: the dense retrieval lane.
