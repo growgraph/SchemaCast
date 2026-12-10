@@ -45,10 +45,10 @@ SPLITS_FILE = CASES_DIR / "SPLITS.yaml"
 
 #: Bump whenever a case, schema or split assignment changes. Results from
 #: different versions are not comparable.
-CORPUS_VERSION = "1.6.0"
+CORPUS_VERSION = "1.7.0"
 
 #: Content hash of ``cases/`` and ``schemas/`` at :data:`CORPUS_VERSION`.
-CORPUS_DIGEST = "f0fc6b2b7c98cf01cf7b8e6ee45bc2c9fddcf1129053d99241851307a33e1a53"
+CORPUS_DIGEST = "e0d4b1e1c6f2ef01f4205607d84cf8e2c2280c14682f15449310f5459cf128c1"
 
 Split = Literal["dev", "test"]
 
@@ -196,13 +196,13 @@ class ExpectedHit(BaseModel):
     level: MatchLevel | None = None
 
 
-class ExpectedAttribute(BaseModel):
+class ExpectedProperty(BaseModel):
     """A stated property checked against the candidate, as graflo's
-    ``AttributeCheck`` holds it."""
+    ``PropertyCheck`` holds it."""
 
     model_config = ConfigDict(extra="forbid")
 
-    field: str
+    name: str
     level: MatchLevel
     exclusive: bool = False
 
@@ -216,7 +216,7 @@ class ExpectedCandidate(BaseModel):
     key: dict[str, Any]
     label: str | None = None
     lanes: list[ExpectedHit] = Field(min_length=1)
-    attributes: list[ExpectedAttribute] = Field(default_factory=list)
+    properties: list[ExpectedProperty] = Field(default_factory=list)
 
 
 class ExpectedPickMention(BaseModel):

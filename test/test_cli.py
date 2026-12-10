@@ -87,7 +87,7 @@ def test_cast_replays_saves_and_writes(make_client, tmp_path, monkeypatch):
         "".join(e.model_dump_json(exclude_none=True) + "\n" for e in (ANN, NOTE))
     )
     conn = tmp_path / "conn.yaml"
-    conn.write_text(f"db_type: graflo_backend\noutput_dir: {tmp_path / 'db'}\n")
+    conn.write_text(f"db_type: grafeo\npath: {tmp_path / 'graph.grafeo'}\n")
     monkeypatch.setenv("SCHEMACAST_LLM_MODEL", client.settings.model)
     monkeypatch.setenv("SCHEMACAST_LLM_BASE_URL", client.settings.base_url or "")
     out = tmp_path / "out"

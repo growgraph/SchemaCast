@@ -1,0 +1,13 @@
+{
+    "content": "{\"vertices\":[{\"ref\":\"v1\",\"type\":\"Person\",\"quote\":\"Maya Chen\",\"mention\":false,\"props\":[{\"name\":\"name\",\"value\":\"Maya Chen\",\"quote\":\"Maya Chen\",\"when\":null,\"modality\":\"actual\",\"negated\":false}]},{\"ref\":\"v2\",\"type\":\"Company\",\"quote\":\"Brightline\",\"mention\":true,\"props\":[{\"name\":\"name\",\"value\":\"Brightline\",\"quote\":\"Brightline\",\"when\":null,\"modality\":\"actual\",\"negated\":false}]},{\"ref\":\"v3\",\"type\":\"Company\",\"quote\":\"Oakfield team\",\"mention\":false,\"props\":[{\"name\":\"name\",\"value\":\"Oakfield\",\"quote\":\"Oakfield\",\"when\":null,\"modality\":\"actual\",\"negated\":false},{\"name\":\"city\",\"value\":\"Denver\",\"quote\":\"Denver\",\"when\":null,\"modality\":\"planned\",\"negated\":false}]}],\"edges\":[{\"relation\":\"CEO_OF\",\"from\":\"v1\",\"to\":\"v2\",\"quote\":\"CEO of Brightline\",\"when\":null,\"modality\":\"actual\",\"negated\":false,\"props\":[]}],\"unmapped\":[{\"quote\":\"says\",\"note\":\"The statement attribution is not covered by the available types or relations.\"},{\"quote\":\"will stay\",\"note\":\"The future staying action is not covered by the available types or relations; the stated destination is recorded as the company's planned city.\"}]}",
+    "mode": "json_schema",
+    "model": "gpt-5.6-luna",
+    "finish_reason": "stop",
+    "refusal": null,
+    "usage": {
+        "input_tokens": 1768,
+        "output_tokens": 730,
+        "reasoning_tokens": 429,
+        "cache_read_input_tokens": 0
+    }
+}

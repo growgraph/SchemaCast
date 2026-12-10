@@ -20,11 +20,11 @@ environment, so keep passwords there.
 
     with `NEO4J_PASSWORD` set.
 
-=== "graflo file backend"
+=== "Grafeo (embedded)"
 
     ```yaml
-    db_type: graflo_backend
-    output_dir: db/
+    db_type: grafeo
+    path: db/graph.grafeo
     ```
 
 Both are in `examples/connections/` of the repository. graflo's
@@ -55,6 +55,3 @@ natural and hash identities match, and a replayed cast derives the same keys
 for assigned and blank vertices. A fresh model call may name its refs
 differently and so derive new keys for those; see [Mentions and
 resolution](../concepts/identities.md#re-casting).
-
-graflo's file backend appends on every write instead of upserting. Count
-distinct identities there, not records.

@@ -143,7 +143,7 @@ uv run properdocs build --strict
 
 ## Code style
 
-- Python 3.11 or later, with type hints everywhere.
+- Python 3.12 or later, with type hints everywhere.
 - `pydantic.BaseModel` for structured data.
 - Google-style docstrings on public APIs.
 - Follow the naming and patterns of the module you edit.

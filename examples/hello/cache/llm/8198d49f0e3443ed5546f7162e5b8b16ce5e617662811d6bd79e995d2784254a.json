@@ -1,0 +1,13 @@
+{
+    "content": "{\"vertices\":[{\"ref\":\"v1\",\"type\":\"Person\",\"quote\":\"Raj Patel\",\"mention\":true,\"props\":[{\"name\":\"name\",\"value\":\"Raj Patel\",\"quote\":\"Raj Patel\",\"when\":null,\"modality\":\"actual\",\"negated\":false}]},{\"ref\":\"v2\",\"type\":\"Company\",\"quote\":\"Westpeak\",\"mention\":true,\"props\":[{\"name\":\"name\",\"value\":\"Westpeak\",\"quote\":\"Westpeak\",\"when\":null,\"modality\":\"actual\",\"negated\":false}]}],\"edges\":[{\"relation\":\"CEO_OF\",\"from\":\"v1\",\"to\":\"v2\",\"quote\":\"Raj Patel is not the CEO of Westpeak\",\"when\":null,\"modality\":\"actual\",\"negated\":true,\"props\":[]}],\"unmapped\":[]}",
+    "mode": "json_schema",
+    "model": "gpt-5.6-luna",
+    "finish_reason": "stop",
+    "refusal": null,
+    "usage": {
+        "input_tokens": 1763,
+        "output_tokens": 291,
+        "reasoning_tokens": 120,
+        "cache_read_input_tokens": 1650
+    }
+}

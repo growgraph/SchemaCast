@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 from click.testing import CliRunner
+from graflo.interop.compact import to_compact
 
 from schemacast.cli import main
 from schemacast.schema_io import load_schema
@@ -107,7 +108,7 @@ def test_the_cli_prints_either_form(tmp_path, tickets):
         ],
     )
     assert compact.exit_code == 0, compact.output
-    assert yaml.safe_load(compact.output) == yaml.safe_load(TICKETS)
+    assert yaml.safe_load(compact.output) == to_compact(tickets)
 
 
 def test_the_cli_refuses_a_lossy_conversion(tmp_path):

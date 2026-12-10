@@ -22,9 +22,11 @@ import math
 import re
 from typing import Any
 
-from graflo.architecture.schema.vertex import Field, FieldType
+from graflo.architecture.schema.vertex import Property, PropertyType
 
-_NUMERIC = frozenset({FieldType.INT, FieldType.UINT, FieldType.FLOAT, FieldType.DOUBLE})
+_NUMERIC = frozenset(
+    {PropertyType.INT, PropertyType.UINT, PropertyType.FLOAT, PropertyType.DOUBLE}
+)
 
 #: A run of digits joined by separators a number may be written with.
 _RUN = re.compile(r"\d+(?:[.,'’   ]\d+)*")
@@ -142,14 +144,14 @@ def _date_mismatch(value: Any, quote: str) -> bool:
     return False
 
 
-def value_mismatch(value: Any, field: Field, quote: str) -> str | None:
+def value_mismatch(value: Any, field: Property, quote: str) -> str | None:
     """Why *value*, coerced for *field*, is not what *quote* states; None when
     it is, or when it cannot be checked."""
     if field.type is None or not re.search(r"\d", quote):
         return None
-    ftype = FieldType(field.type)
-    if ftype == FieldType.LIST:
-        ftype = FieldType(field.item_type or FieldType.STRING)
+    ftype = PropertyType(field.type)
+    if ftype == PropertyType.LIST:
+        ftype = PropertyType(field.item_type or PropertyType.STRING)
         items = value if isinstance(value, list) else [value]
     else:
         items = [value]
@@ -159,7 +161,7 @@ def value_mismatch(value: Any, field: Field, quote: str) -> str | None:
             return (
                 f"{field.name}: {bad[0]!r} is not a number the quote {quote!r} states."
             )
-    elif ftype == FieldType.DATETIME:
+    elif ftype in (PropertyType.DATETIME, PropertyType.DATE):
         bad = [item for item in items if _date_mismatch(item, quote)]
         if bad:
             return f"{field.name}: {bad[0]!r} has a date part the quote {quote!r} does not state."

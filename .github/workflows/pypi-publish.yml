@@ -9,8 +9,7 @@ permissions:
 
 jobs:
     pypi-publish:
-        # Off until the `schemacast` name is reserved on PyPI: set the repository
-        # variable PYPI_PUBLISH to `true` to turn publishing on.
+        # Publishes only while the repository variable PYPI_PUBLISH is `true`.
         if: vars.PYPI_PUBLISH == 'true'
         runs-on: ubuntu-latest
         environment:

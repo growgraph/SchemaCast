@@ -54,8 +54,7 @@ async def write_cast(
 
     *owned* types are linked to what the database holds, never created. Writing
     upserts by identity, so writing the same cast twice leaves a database that
-    upserts unchanged. graflo's file backend appends on every write instead;
-    count distinct identities there.
+    upserts unchanged.
     """
     from graflo.link.resolve import write_record_graphs
 

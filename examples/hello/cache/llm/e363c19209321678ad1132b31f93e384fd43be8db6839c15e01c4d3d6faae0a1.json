@@ -5,9 +5,9 @@
     "finish_reason": "stop",
     "refusal": null,
     "usage": {
-        "input_tokens": 1725,
-        "output_tokens": 445,
-        "reasoning_tokens": 243,
-        "cache_read_input_tokens": 1614
+        "input_tokens": 2220,
+        "output_tokens": 228,
+        "reasoning_tokens": 26,
+        "cache_read_input_tokens": 1758
     }
 }

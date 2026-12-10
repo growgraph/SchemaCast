@@ -31,7 +31,6 @@ classifiers = [
   "Intended Audience :: Developers",
   "License :: OSI Approved :: Apache Software License",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Topic :: Scientific/Engineering :: Information Analysis",
@@ -39,7 +38,7 @@ classifiers = [
 ]
 dependencies = [
   "click>=8.2.0,<9",
-  "graflo>=1.27.5,<2",
+  "graflo[all]>=1.31.1,<2",
   "openai>=1.109.0,<3",
   "pydantic-settings>=2.12.0",
   "pydantic>=2.12.5",
@@ -50,8 +49,8 @@ keywords = ["graflo", "information-extraction", "knowledge-graph", "llm", "prope
 license = "Apache-2.0"
 name = "schemacast"
 readme = "README.md"
-requires-python = ">=3.11"
-version = "0.4.0"
+requires-python = ">=3.12"
+version = "0.5.0"
 
 [project.optional-dependencies]
 # Reserved: the dense retrieval lane.

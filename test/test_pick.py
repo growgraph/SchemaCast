@@ -13,15 +13,15 @@ from click.testing import CliRunner
 from fastapi.testclient import TestClient
 from graflo.architecture.graph_types.container import GraphContainer
 from graflo.architecture.schema.document import Schema
-from graflo.connections.graflo_backend import GraFloBackendConfig
+from graflo.connections.grafeo import GrafeoConfig
 from graflo.db.manager import ConnectionManager
 from graflo.hq.container_write import write_container
 from graflo.link.candidates import gather_candidates
 from graflo.link.records import (
-    AttributeCheck,
     CandidateHit,
     EntityCandidate,
     PartialRecord,
+    PropertyCheck,
     RecordGraph,
     RecordRelation,
     StagedCandidates,
@@ -167,7 +167,7 @@ def _schema() -> Schema:
 
 
 def test_a_picked_mention_resolves_to_its_candidates_key(make_client, tmp_path):
-    conf = GraFloBackendConfig(output_dir=tmp_path)
+    conf = GrafeoConfig(path=tmp_path / "graph.grafeo")
     asyncio.run(
         write_container(
             _schema(),
@@ -247,9 +247,9 @@ ALEX = EntityCandidate(
         CandidateHit(lane="alias", matched="Alex"),
         CandidateHit(lane="exact", matched="Alex Berg"),
     ],
-    attributes=[
-        AttributeCheck(field="name", level="exact", exclusive=False),
-        AttributeCheck(field="email", level="unknown", exclusive=True),
+    properties=[
+        PropertyCheck(name="name", level="exact", exclusive=False),
+        PropertyCheck(name="email", level="unknown", exclusive=True),
     ],
 )
 SAM = EntityCandidate(
@@ -283,7 +283,7 @@ def _ordered_item(order: int) -> PickItem:
         return candidate.model_copy(
             update={
                 "lanes": shuffled(candidate.lanes),
-                "attributes": shuffled(candidate.attributes),
+                "properties": shuffled(candidate.properties),
             }
         )
 
@@ -339,7 +339,7 @@ def test_mentions_follow_their_ref_and_candidates_their_best_lane():
     priya = asked[0].candidates["c1"]
     assert [h.lane for h in priya.lanes] == ["exact", "metadata"]
     assert [h.lane for h in asked[1].candidates["c3"].lanes] == ["exact", "alias"]
-    assert [a.field for a in asked[1].candidates["c3"].attributes] == [
+    assert [a.name for a in asked[1].candidates["c3"].properties] == [
         "email",
         "name",
     ]
@@ -426,11 +426,11 @@ def test_every_lane_and_the_attribute_levels_are_shown():
                 *JO.lanes,
                 CandidateHit(lane="context", role="subject", level="unknown"),
             ],
-            "attributes": [
-                AttributeCheck(field="name", level="exact", exclusive=False),
-                AttributeCheck(field="email", level="conflict", exclusive=True),
-                AttributeCheck(field="site", level="compatible", exclusive=False),
-                AttributeCheck(field="title", level="differs", exclusive=False),
+            "properties": [
+                PropertyCheck(name="name", level="exact", exclusive=False),
+                PropertyCheck(name="email", level="conflict", exclusive=True),
+                PropertyCheck(name="site", level="compatible", exclusive=False),
+                PropertyCheck(name="title", level="differs", exclusive=False),
             ],
         }
     )
@@ -454,8 +454,8 @@ def test_a_metadata_entity_already_a_candidate_adds_its_lane():
 def test_the_check_ignores_evidence_against_a_candidate(make_client):
     against = JO.model_copy(
         update={
-            "attributes": [
-                AttributeCheck(field="email", level="conflict", exclusive=True)
+            "properties": [
+                PropertyCheck(name="email", level="conflict", exclusive=True)
             ]
         }
     )

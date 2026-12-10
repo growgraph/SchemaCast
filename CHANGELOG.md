@@ -5,7 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.5.0] - 2026-12-10
+
+### Changed
+
+- Requires Python 3.12 or newer; depends on `graflo[all]`, since graflo ships its database
+  clients as extras.
+- Requires `graflo>=1.31.1`, which names fields properties: a pick candidate's graded checks are
+  `PropertyCheck(name=…)` under `candidate.properties`, and the benchmark's expected checks
+  `ExpectedProperty(name=…)` under `properties`.
+- Dates follow graflo's two types: a `DATE` is written as precisely as the text gives it
+  (`2024-03`), a `DATETIME` only when the text gives the day. The prompt and the coercion
+  repair say so, and a `DATE`'s value is checked against its quote. The cast request changes,
+  so recorded casts re-record.
+- Benchmark corpus 1.7.0: the plant schema's `since` is a `DATE`.
+- The example database connection is embedded Grafeo (`examples/connections/grafeo.yaml`); the
+  file backend is gone from graflo.
 
 ## [0.4.0] - 2026-11-24
 

@@ -1,4 +1,4 @@
-"""Writing a cast through graflo: the file backend here, Neo4j on request."""
+"""Writing a cast through graflo: embedded Grafeo here, Neo4j on request."""
 
 import json
 import os
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 from conftest import DATA
-from graflo.connections.graflo_backend import GraFloBackendConfig
+from graflo.connections.grafeo import GrafeoConfig
 from graflo.connections.onto import Neo4jConfig
 from graflo.db.manager import ConnectionManager
 
@@ -95,9 +95,9 @@ def _distinct(docs, key):
     return {doc[key] for doc in docs}
 
 
-async def test_writes_the_cast_to_the_file_backend(cast, tmp_path):
+async def test_writes_the_cast_to_grafeo(cast, tmp_path):
     result = await cast([ANN], {"m1": [ANN_REPLY]})
-    conf = GraFloBackendConfig(output_dir=tmp_path)
+    conf = GrafeoConfig(path=tmp_path / "graph.grafeo")
     _, report = await write_cast(result, conf)
 
     assert report.schema_defined
@@ -112,7 +112,7 @@ async def test_writes_the_cast_to_the_file_backend(cast, tmp_path):
 
 async def test_a_second_write_reuses_the_schema_and_adds_no_identity(cast, tmp_path):
     result = await cast([ANN], {"m1": [ANN_REPLY]})
-    conf = GraFloBackendConfig(output_dir=tmp_path)
+    conf = GrafeoConfig(path=tmp_path / "graph.grafeo")
     await write_cast(result, conf)
     with ConnectionManager(connection_config=conf) as conn:
         notes = _distinct(conn.fetch_all_docs("Note"), "id")
@@ -122,13 +122,12 @@ async def test_a_second_write_reuses_the_schema_and_adds_no_identity(cast, tmp_p
 
     assert not report.schema_defined
     with ConnectionManager(connection_config=conf) as conn:
-        # The file backend appends; identities are what must not grow.
         assert _distinct(conn.fetch_all_docs("Note"), "id") == notes
         assert _distinct(conn.fetch_all_docs("Person"), "email") == {"ann@x.com"}
 
 
 async def test_secondary_identity_mentions_are_looked_up(cast, tmp_path):
-    conf = GraFloBackendConfig(output_dir=tmp_path)
+    conf = GrafeoConfig(path=tmp_path / "graph.grafeo")
     await write_cast(await cast([ANN], {"m1": [ANN_REPLY]}), conf)
 
     result = await cast([CALL], {"m2": [CALL_REPLY]})
@@ -144,9 +143,9 @@ async def test_secondary_identity_mentions_are_looked_up(cast, tmp_path):
     with ConnectionManager(connection_config=conf) as conn:
         edges = conn.fetch_all_edges("Person", "Machine", "OPERATES")
     # Both casts state Ann operates S-7: one edge, however often it is written.
-    assert {json.dumps(edge[:2], sort_keys=True) for edge in edges} == {
-        json.dumps([{"email": "ann@x.com"}, {"serial": "S-7"}], sort_keys=True)
-    }
+    assert [(source["email"], target["serial"]) for source, target, *_ in edges] == [
+        ("ann@x.com", "S-7")
+    ]
 
     lines = [json.loads(line) for line in staged_lines(written).splitlines()]
     assert [(line["record"]["ref"], line["reason"]) for line in lines[:1]] == [
@@ -157,10 +156,10 @@ async def test_secondary_identity_mentions_are_looked_up(cast, tmp_path):
 
 def test_load_connection(tmp_path):
     path = tmp_path / "conn.yaml"
-    path.write_text(f"db_type: graflo_backend\noutput_dir: {tmp_path / 'db'}\n")
+    path.write_text(f"db_type: grafeo\npath: {tmp_path / 'graph.grafeo'}\n")
     conf = load_connection(path)
-    assert isinstance(conf, GraFloBackendConfig)
-    assert conf.output_dir == tmp_path / "db"
+    assert isinstance(conf, GrafeoConfig)
+    assert conf.path == tmp_path / "graph.grafeo"
 
 
 @pytest.mark.neo4j
@@ -189,7 +188,7 @@ async def test_neo4j_recast_adds_no_vertices(cast):
 
 @pytest.mark.parametrize(
     ("name", "config_type"),
-    [("file-backend.yaml", GraFloBackendConfig), ("neo4j.yaml", Neo4jConfig)],
+    [("grafeo.yaml", GrafeoConfig), ("neo4j.yaml", Neo4jConfig)],
 )
 def test_the_example_connections_load(name, config_type):
     path = Path(__file__).parents[1] / "examples" / "connections" / name
