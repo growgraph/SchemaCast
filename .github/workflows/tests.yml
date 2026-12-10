@@ -98,11 +98,15 @@ jobs:
             run: uv sync --group dev
         -   name: Select graflo
             run: |
-                range=$(sed -nE 's/^ *"(graflo>=[^"]+)",?$/\1/p' pyproject.toml)
-                floor=$(sed -nE 's/^ *"graflo>=([0-9.]+).*/\1/p' pyproject.toml)
-                test -n "$range" && test -n "$floor"
+                # The requirement as pyproject.toml writes it, extras included: graflo[all]>=1.31.1,<2
+                range=$(sed -nE 's/^ *"(graflo(\[[^]"]*\])?>=[^"]+)",?$/\1/p' pyproject.toml)
+                floor=$(sed -nE 's/^ *"graflo(\[[^]"]*\])?>=([0-9.]+).*/\2/p' pyproject.toml)
+                if [ -z "$range" ] || [ -z "$floor" ]; then
+                    echo "::error::no graflo>= requirement found in pyproject.toml"
+                    exit 1
+                fi
                 if [ "${{ matrix.graflo }}" = floor ]; then
-                    uv pip install --python .venv "graflo==$floor"
+                    uv pip install --python .venv "${range%%>=*}==$floor"
                 else
                     uv pip install --python .venv --upgrade-package graflo "$range"
                 fi
