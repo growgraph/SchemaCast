@@ -45,10 +45,10 @@ SPLITS_FILE = CASES_DIR / "SPLITS.yaml"
 
 #: Bump whenever a case, schema or split assignment changes. Results from
 #: different versions are not comparable.
-CORPUS_VERSION = "1.7.0"
+CORPUS_VERSION = "1.7.1"
 
 #: Content hash of ``cases/`` and ``schemas/`` at :data:`CORPUS_VERSION`.
-CORPUS_DIGEST = "e0d4b1e1c6f2ef01f4205607d84cf8e2c2280c14682f15449310f5459cf128c1"
+CORPUS_DIGEST = "bb0c59978f236a47cbd9f6a705a71e9a39bdf649078dbef2ed9e8fd07e6cb29b"
 
 Split = Literal["dev", "test"]
 

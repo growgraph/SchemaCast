@@ -98,7 +98,7 @@ jobs:
             run: uv sync --group dev
         -   name: Select graflo
             run: |
-                # The requirement as pyproject.toml writes it, extras included: graflo[all]>=1.31.1,<2
+                # The requirement as pyproject.toml writes it, extras included: graflo[all]>=1.32.0,<2
                 range=$(sed -nE 's/^ *"(graflo(\[[^]"]*\])?>=[^"]+)",?$/\1/p' pyproject.toml)
                 floor=$(sed -nE 's/^ *"graflo(\[[^]"]*\])?>=([0-9.]+).*/\2/p' pyproject.toml)
                 if [ -z "$range" ] || [ -z "$floor" ]; then

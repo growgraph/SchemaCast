@@ -42,7 +42,7 @@ core_schema:
             identity: [email]
             secondary_identities:
             -   name: by_badge
-                fields: [badge]
+                properties: [badge]
         -   name: Project
             description: A research project.
             properties:

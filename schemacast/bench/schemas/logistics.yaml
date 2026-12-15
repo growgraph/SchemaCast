@@ -52,7 +52,7 @@ core_schema:
             identity: [license]
             secondary_identities:
             -   name: by_phone
-                fields: [phone]
+                properties: [phone]
         -   name: Pallet
             description: A pallet with a printed barcode.
             properties:

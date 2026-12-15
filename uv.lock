@@ -3,19 +3,19 @@ revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version < '3.13' and sys_platform == 'emscripten'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'emscripten'",
     "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
@@ -594,7 +594,7 @@ wheels = [
 
 [[package]]
 name = "graflo"
-version = "1.31.1"
+version = "1.32.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -609,9 +609,9 @@ dependencies = [
     { name = "urllib3" },
     { name = "xmltodict" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1b/9d/642c69ecb6e617710d26e82d2521b297353fddf684d60467b64e35de417e/graflo-1.31.1.tar.gz", hash = "sha256:a5da7328c9f4c754b8259ed3834932e14acb69a5072900ed4dc737c306ea6851", size = 2473883, upload-time = "2026-12-10T14:22:41.362Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fd/40/f7e706c80e9674f55e044f1b37337da426de8ab53d5fec1d3b094499aa08/graflo-1.32.0.tar.gz", hash = "sha256:ce482ebe79a54caa70f065224fc265cb0ec152fa5d30808242df99318870abc3", size = 2478061, upload-time = "2026-12-14T15:25:47.45Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/53/df/9114106aeedcd5a061b24ac21daea178c635c9170fa91eadee12b0cce000/graflo-1.31.1-py3-none-any.whl", hash = "sha256:e177cb6f1d4374fa9fee6f442870efede0a1a6119202e23a9981e6e893f242bc", size = 2755049, upload-time = "2026-12-10T14:22:39.33Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/d8/35ef81fb61fb006e469e8061cee1da1660a8c5acfc2807bdc1c339d86b95/graflo-1.32.0-py3-none-any.whl", hash = "sha256:2848753395f86d454ac6b30bde9b638956f1aacb9ca2d52a9722523d84d2422b", size = 2759284, upload-time = "2026-12-14T15:25:45.677Z" },
 ]
 
 [package.optional-dependencies]
@@ -2525,7 +2525,7 @@ docs = [
 requires-dist = [
     { name = "click", specifier = ">=8.2.0,<9" },
     { name = "fastapi", marker = "extra == 'server'", specifier = ">=0.134.0,<1" },
-    { name = "graflo", extras = ["all"], specifier = ">=1.31.1,<2" },
+    { name = "graflo", extras = ["all"], specifier = ">=1.32.0,<2" },
     { name = "openai", specifier = ">=1.109.0,<3" },
     { name = "pydantic", specifier = ">=2.12.5" },
     { name = "pydantic-settings", specifier = ">=2.12.0" },
@@ -2662,12 +2662,12 @@ version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",

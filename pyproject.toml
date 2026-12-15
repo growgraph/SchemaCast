@@ -38,7 +38,7 @@ classifiers = [
 ]
 dependencies = [
   "click>=8.2.0,<9",
-  "graflo[all]>=1.31.1,<2",
+  "graflo[all]>=1.32.0,<2",
   "openai>=1.109.0,<3",
   "pydantic-settings>=2.12.0",
   "pydantic>=2.12.5",

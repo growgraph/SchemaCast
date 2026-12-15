@@ -67,7 +67,9 @@ SCHEMA: dict[str, Any] = {
                         },
                     ],
                     "identity": ["account"],
-                    "secondary_identities": [{"name": "by_email", "fields": ["email"]}],
+                    "secondary_identities": [
+                        {"name": "by_email", "properties": ["email"]}
+                    ],
                 },
                 {"name": "Agent", "properties": ["handle"], "identity": ["handle"]},
                 {"name": "Ticket", "properties": ["number"], "identity": ["number"]},

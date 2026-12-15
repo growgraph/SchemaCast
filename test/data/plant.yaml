@@ -27,7 +27,7 @@ core_schema:
             identity: [email]
             secondary_identities:
             -   name: by_phone
-                fields: [phone]
+                properties: [phone]
         -   name: WorkOrder
             description: A maintenance work order.
             properties:

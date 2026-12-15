@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Requires `graflo>=1.32.0`.
+- Schemas declare an alternate key's properties under `properties` (`{name: by_email, properties: [email]}`), graflo's key for them (was `fields`).
+- Benchmark corpus 1.7.1: the bench schemas use `properties` for alternate keys; cases are unchanged.
+
 ## [0.5.0] - 2026-12-10
 
 ### Changed

@@ -18,7 +18,7 @@ core_schema:
             identity: [account]
             secondary_identities:
             -   name: by_email
-                fields: [email]
+                properties: [email]
         -   name: Agent
             description: A support agent.
             properties:
