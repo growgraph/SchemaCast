@@ -68,6 +68,13 @@ reply holds `picks` (one per staged mention, in order: `source_id`, `ref`,
 `/cast`; a cache miss under `SCHEMACAST_CACHE_REQUIRE_HIT` is 409, with
 `miss` (key, stage, source, nearest stored request, diff) beside `detail`.
 
+## `GET /model`
+
+The model a cast is answered by, before casting: `model` holds every model
+setting that reaches the provider, the same dict as a cast's `manifest.model`,
+and `output_format_version` the format of its reply. A caller that keeps casts
+keys them on it.
+
 ## Authentication
 
 Every route but `GET /health` needs `Authorization: Bearer

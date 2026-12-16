@@ -204,3 +204,14 @@ def test_a_compact_schema_is_served_like_a_graflo_one(make_service):
         return graph, layout_payload(schema, schema.to_minimal_canonical_dict())
 
     assert written(graphs[0]) == written(graphs[1])
+
+
+def test_the_model_route_needs_the_key_and_names_what_a_cast_reports(make_service):
+    service, _ = make_service({"m1": [ANN_REPLY]})
+    assert service.get("/model").status_code == 401
+
+    info = service.get("/model", headers=AUTH).json()
+    cast = service.post("/cast", json=_body(ANN), headers=AUTH).json()
+    assert info["model"] == cast["manifest"]["model"]
+    assert info["output_format_version"] == cast["manifest"]["output_format_version"]
+    assert "model" not in service.get("/health").json()

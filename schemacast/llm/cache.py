@@ -156,6 +156,15 @@ def cache_key_config(settings: LLMSettings) -> dict[str, Any]:
     }
 
 
+def model_settings(settings: LLMSettings) -> dict[str, Any]:
+    """Every model setting that reaches the provider: a run's ``model``, ``GET /model``."""
+    return {
+        key: value
+        for key, value in cache_key_config(settings).items()
+        if key != "cache_format_version"
+    }
+
+
 def cache_request(
     messages: Sequence[Mapping[str, Any]],
     json_schema: dict[str, Any],

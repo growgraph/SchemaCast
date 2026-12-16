@@ -594,7 +594,7 @@ wheels = [
 
 [[package]]
 name = "graflo"
-version = "1.32.0"
+version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -605,13 +605,14 @@ dependencies = [
     { name = "pydantic-settings" },
     { name = "rdflib" },
     { name = "requests" },
+    { name = "rfc8785" },
     { name = "suthing" },
     { name = "urllib3" },
     { name = "xmltodict" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fd/40/f7e706c80e9674f55e044f1b37337da426de8ab53d5fec1d3b094499aa08/graflo-1.32.0.tar.gz", hash = "sha256:ce482ebe79a54caa70f065224fc265cb0ec152fa5d30808242df99318870abc3", size = 2478061, upload-time = "2026-12-14T15:25:47.45Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/89/2f/502fd7c0f12cd5be3a2dfcc1d07c1605654ca64c35821d969bf6b080c8f6/graflo-2.0.0.tar.gz", hash = "sha256:03f659b447b26e703318a6372127fd8209c93c7ca0b87aee843f72c3e07adbe2", size = 2501588, upload-time = "2026-12-16T17:59:30.571Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e7/d8/35ef81fb61fb006e469e8061cee1da1660a8c5acfc2807bdc1c339d86b95/graflo-1.32.0-py3-none-any.whl", hash = "sha256:2848753395f86d454ac6b30bde9b638956f1aacb9ca2d52a9722523d84d2422b", size = 2759284, upload-time = "2026-12-14T15:25:45.677Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/16/4dbdd44c76118aa64d140c6921ef967f8441fda5240ac72698b964c7afa0/graflo-2.0.0-py3-none-any.whl", hash = "sha256:8836a657373b9ed65d6c4fb5b7da79b4a318ab5f54ddd2d5e6bf3fdf2793e5bb", size = 2785384, upload-time = "2026-12-16T17:59:28.807Z" },
 ]
 
 [package.optional-dependencies]
@@ -2349,6 +2350,15 @@ wheels = [
 ]
 
 [[package]]
+name = "rfc8785"
+version = "0.1.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/ef/2f/fa1d2e740c490191b572d33dbca5daa180cb423c24396b856f5886371d8b/rfc8785-0.1.4.tar.gz", hash = "sha256:e545841329fe0eee4f6a3b44e7034343100c12b4ec566dc06ca9735681deb4da", size = 14321, upload-time = "2024-09-27T16:33:31.206Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4d/78/119878110660b2ad709888c8a1614fce7e2fab39080ab960656dc8605bf6/rfc8785-0.1.4-py3-none-any.whl", hash = "sha256:520d690b448ecf0703691c76e1a34a24ddcd4fc5bc41d589cb7c58ec651bcd48", size = 9240, upload-time = "2024-09-27T16:33:29.683Z" },
+]
+
+[[package]]
 name = "rich"
 version = "15.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2525,7 +2535,7 @@ docs = [
 requires-dist = [
     { name = "click", specifier = ">=8.2.0,<9" },
     { name = "fastapi", marker = "extra == 'server'", specifier = ">=0.134.0,<1" },
-    { name = "graflo", extras = ["all"], specifier = ">=1.32.0,<2" },
+    { name = "graflo", extras = ["all"], specifier = ">=2.0.0,<3" },
     { name = "openai", specifier = ">=1.109.0,<3" },
     { name = "pydantic", specifier = ">=2.12.5" },
     { name = "pydantic-settings", specifier = ">=2.12.0" },

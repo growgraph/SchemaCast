@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `GET /model` (keyed): the model settings a cast is answered by and the reply's output format
+  version, before casting.
+
 ### Changed
 
-- Requires `graflo>=1.32.0`.
+- **Breaking:** needs graflo 2.0 (`graflo[all]>=2.0.0,<3`).
 - Schemas declare an alternate key's properties under `properties` (`{name: by_email, properties: [email]}`), graflo's key for them (was `fields`).
 - Benchmark corpus 1.7.1: the bench schemas use `properties` for alternate keys; cases are unchanged.
 

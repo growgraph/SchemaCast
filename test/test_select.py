@@ -38,13 +38,13 @@ def large():
             name="Machine",
             semantics=Semantics(synonyms=["station"]),
             properties=[
-                Property(name="serial", type="string"),
+                Property(name="serial", type="STRING"),
                 Property(
-                    name="power", type="float", semantics=PropertySemantics(unit="kW")
+                    name="power", type="FLOAT", semantics=PropertySemantics(unit="kW")
                 ),
                 Property(
                     name="service_interval",
-                    type="int",
+                    type="INT",
                     semantics=PropertySemantics(unit="day"),
                 ),
             ],
@@ -52,13 +52,13 @@ def large():
         ),
         Vertex(
             name="Person",
-            properties=[Property(name="email", type="string")],
+            properties=[Property(name="email", type="STRING")],
             identity=["email"],
         ),
         Vertex(
             name="PLC",
             description="Programmable logic controller of a machine.",
-            properties=[Property(name="firmware", type="string")],
+            properties=[Property(name="firmware", type="STRING")],
             identity=["firmware"],
         ),
     ]
@@ -67,7 +67,7 @@ def large():
             name=f"Ledger{i:02d}",
             description=f"Accounting ledger number {i}.",
             semantics=Semantics(synonyms=["ledger"]),
-            properties=[Property(name=f"code{j}", type="string") for j in range(6)],
+            properties=[Property(name=f"code{j}", type="STRING") for j in range(6)],
             identity=["code0"],
         )
         for i in range(40)

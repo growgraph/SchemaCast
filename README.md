@@ -96,7 +96,7 @@ recorded once, for free. Its [ten lines](https://github.com/growgraph/SchemaCast
   SchemaCast also reads directly.
 - **Plain JSON out**: `cast --bundle` also writes nodes, edges and quotes as JSON Lines with
   stable ids, readable without GraFlo.
-- **A service**: `schemacast serve` (extra `server`) offers `POST /cast` and `POST /pick`.
+- **A service**: `schemacast serve` (extra `server`) offers `POST /cast`, `POST /pick` and `GET /model`.
 
 ## Benchmark
 

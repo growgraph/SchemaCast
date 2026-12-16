@@ -32,11 +32,16 @@ from graflo.link.records import RecordGraph, Staged
 from pydantic import BaseModel, ConfigDict, Field
 
 from schemacast import __version__
-from schemacast.cast import EpisodeResult, RunManifest, SchemaCaster
+from schemacast.cast import (
+    OUTPUT_FORMAT_VERSION,
+    EpisodeResult,
+    RunManifest,
+    SchemaCaster,
+)
 from schemacast.config import SchemaCastSettings, ServeSettings
 from schemacast.episode import Episode
 from schemacast.ground import Grounding, UnmappedText
-from schemacast.llm.cache import CacheMissError, LLMCache
+from schemacast.llm.cache import CacheMissError, LLMCache, model_settings
 from schemacast.llm.client import LLMClient, LLMConfigurationError
 from schemacast.pick import Picker, PickItem, PickResult
 from schemacast.schema_io import schema_from_mapping
@@ -119,6 +124,16 @@ class Health(BaseModel):
     max_episodes: int
 
 
+class ModelInfo(BaseModel):
+    """``GET /model``: what a cast is answered by, before casting."""
+
+    model: dict[str, Any] = Field(
+        description="Every model setting that reaches the provider, as a cast's "
+        "``manifest.model``."
+    )
+    output_format_version: int
+
+
 def create_app(
     settings: SchemaCastSettings | None = None,
     serve: ServeSettings | None = None,
@@ -169,6 +184,13 @@ def create_app(
             graflo_version=version("graflo"),
             auth_configured=serve.api_key is not None,
             max_episodes=serve.max_episodes,
+        )
+
+    @app.get("/model", dependencies=[Depends(require_key)])
+    def model() -> ModelInfo:
+        return ModelInfo(
+            model=model_settings(shared.settings),
+            output_format_version=OUTPUT_FORMAT_VERSION,
         )
 
     @app.post("/cast", dependencies=[Depends(require_key)])

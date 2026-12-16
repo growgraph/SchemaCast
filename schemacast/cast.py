@@ -42,7 +42,7 @@ from schemacast.extract import (
     extract,
 )
 from schemacast.ground import Grounding, UnmappedText, groundings
-from schemacast.llm.cache import LLMCache, cache_key_config
+from schemacast.llm.cache import LLMCache, model_settings
 from schemacast.llm.client import (
     LLMClient,
     LLMRefusalError,
@@ -498,11 +498,7 @@ class SchemaCaster:
             schemacast_version=__version__,
             graflo_version=version("graflo"),
             schema_ref=schema_ref(self.schema),
-            model={
-                key: value
-                for key, value in cache_key_config(self.client.settings).items()
-                if key != "cache_format_version"
-            },
+            model=model_settings(self.client.settings),
             max_episode_tokens=self.settings.max_episode_tokens,
             slice_max_tokens=self.selection.max_tokens,
             slice_max_elements=self.selection.max_elements,
