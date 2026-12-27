@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Requires `graflo>=2.2.0`: a schema with `derived` or `member_of` vertex types is accepted.
+
+## [0.6.0] - 2026-12-16
+
 ### Added
 
 - `GET /model` (keyed): the model settings a cast is answered by and the reply's output format

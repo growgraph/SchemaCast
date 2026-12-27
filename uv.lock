@@ -594,7 +594,7 @@ wheels = [
 
 [[package]]
 name = "graflo"
-version = "2.0.0"
+version = "2.2.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -610,9 +610,9 @@ dependencies = [
     { name = "urllib3" },
     { name = "xmltodict" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/89/2f/502fd7c0f12cd5be3a2dfcc1d07c1605654ca64c35821d969bf6b080c8f6/graflo-2.0.0.tar.gz", hash = "sha256:03f659b447b26e703318a6372127fd8209c93c7ca0b87aee843f72c3e07adbe2", size = 2501588, upload-time = "2026-12-16T17:59:30.571Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5a/c1/619c9a59dba302b02ab41e6611d7425d3d3d7fde934620ca8f9af5bea290/graflo-2.2.1.tar.gz", hash = "sha256:f41ff5590e38298dd569fca2e4c4f8a6dcc884cda4776d110f440c7c25c6809a", size = 2580781, upload-time = "2026-12-22T14:46:05.068Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c2/16/4dbdd44c76118aa64d140c6921ef967f8441fda5240ac72698b964c7afa0/graflo-2.0.0-py3-none-any.whl", hash = "sha256:8836a657373b9ed65d6c4fb5b7da79b4a318ab5f54ddd2d5e6bf3fdf2793e5bb", size = 2785384, upload-time = "2026-12-16T17:59:28.807Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/03/bc606722e0182d013bfd2e818fa87f3a6a6770d4331813492c6b10ba4914/graflo-2.2.1-py3-none-any.whl", hash = "sha256:a393bd8d0e111bffbf15f30447b34d7473e134d3d98e8dbdee16ba2b4d343b43", size = 2876008, upload-time = "2026-12-22T14:46:03.433Z" },
 ]
 
 [package.optional-dependencies]
@@ -2535,7 +2535,7 @@ docs = [
 requires-dist = [
     { name = "click", specifier = ">=8.2.0,<9" },
     { name = "fastapi", marker = "extra == 'server'", specifier = ">=0.134.0,<1" },
-    { name = "graflo", extras = ["all"], specifier = ">=2.0.0,<3" },
+    { name = "graflo", extras = ["all"], specifier = ">=2.2.0,<3" },
     { name = "openai", specifier = ">=1.109.0,<3" },
     { name = "pydantic", specifier = ">=2.12.5" },
     { name = "pydantic-settings", specifier = ">=2.12.0" },
