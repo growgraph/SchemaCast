@@ -1,5 +1,6 @@
 """``schemacast serve``: POST /cast against a scripted model."""
 
+import copy
 import subprocess
 import sys
 
@@ -84,6 +85,23 @@ def test_cast_mentions_are_record_graphs_with_text_evidence(make_service):
     )
     assert set(body["unmapped"]) == {"m2"}
     assert body["staged"] == {"records": [], "relations": []}
+
+
+def test_a_schema_with_derived_and_member_types_casts(make_service):
+    schema = copy.deepcopy(SCHEMA)
+    types = {v["name"]: v for v in schema["core_schema"]["vertex_config"]["vertices"]}
+    types["Person"]["derived"] = True
+    types["Sensor"]["member_of"] = {
+        "type": "Machine",
+        "via": {"source": "Sensor", "target": "Machine", "relation": "MOUNTED_ON"},
+    }
+    service, _ = make_service({"m1": [ANN_REPLY]})
+    body = {**_body(ANN), "schema": schema}
+    response = service.post("/cast", json=body, headers=AUTH)
+
+    assert response.status_code == 200, response.text
+    vertices = response.json()["graph"]["data"]["vertices"]
+    assert vertices["Person"] == [{"email": "ann@x.com"}]
 
 
 def test_a_wrong_or_missing_key_is_refused(make_service):

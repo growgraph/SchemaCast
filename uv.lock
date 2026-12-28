@@ -594,7 +594,7 @@ wheels = [
 
 [[package]]
 name = "graflo"
-version = "2.0.0"
+version = "2.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -610,9 +610,9 @@ dependencies = [
     { name = "urllib3" },
     { name = "xmltodict" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/89/2f/502fd7c0f12cd5be3a2dfcc1d07c1605654ca64c35821d969bf6b080c8f6/graflo-2.0.0.tar.gz", hash = "sha256:03f659b447b26e703318a6372127fd8209c93c7ca0b87aee843f72c3e07adbe2", size = 2501588, upload-time = "2026-12-16T17:59:30.571Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b2/d4/ab73178daf33dd4779d004807ae0019bd1c85b61e9cef88db4cef734b298/graflo-2.3.1.tar.gz", hash = "sha256:4e1abf00a89e049eeafcd2317f9773562bb7f190d19ccd1cd9f1c9f79521e6d3", size = 2617122, upload-time = "2026-12-28T20:36:40.591Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c2/16/4dbdd44c76118aa64d140c6921ef967f8441fda5240ac72698b964c7afa0/graflo-2.0.0-py3-none-any.whl", hash = "sha256:8836a657373b9ed65d6c4fb5b7da79b4a318ab5f54ddd2d5e6bf3fdf2793e5bb", size = 2785384, upload-time = "2026-12-16T17:59:28.807Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/14/aeac9181e2e63b11561d5503429a96f1c71eabbb668da9c600957c7df6b9/graflo-2.3.1-py3-none-any.whl", hash = "sha256:c497597f700044a6059a69c01f26cf8788712424867c38fdbdb93175d8ed37a7", size = 2919040, upload-time = "2026-12-28T20:36:38.609Z" },
 ]
 
 [package.optional-dependencies]
@@ -2493,7 +2493,7 @@ wheels = [
 
 [[package]]
 name = "schemacast"
-version = "0.6.0"
+version = "0.6.1"
 source = { editable = "." }
 dependencies = [
     { name = "click" },
@@ -2535,7 +2535,7 @@ docs = [
 requires-dist = [
     { name = "click", specifier = ">=8.2.0,<9" },
     { name = "fastapi", marker = "extra == 'server'", specifier = ">=0.134.0,<1" },
-    { name = "graflo", extras = ["all"], specifier = ">=2.0.0,<3" },
+    { name = "graflo", extras = ["all"], specifier = ">=2.3.1,<3" },
     { name = "openai", specifier = ">=1.109.0,<3" },
     { name = "pydantic", specifier = ">=2.12.5" },
     { name = "pydantic-settings", specifier = ">=2.12.0" },

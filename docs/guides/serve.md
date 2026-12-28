@@ -36,8 +36,9 @@ denies is left out and grounded only), `graph` (graflo's `GraFloOutput`
 of what the keys identify without a database), `staged` (graflo `Staged`:
 `records` of `StagedRecord`, and held `relations`), `groundings`, `unmapped`
 (by episode `source_id`: `quote`, `note`, `span`), `quarantine`, `episodes` and
-`manifest`. To write, pass `mentions` to graflo's `write_record_graphs`, the
-function `write_cast` uses: it resolves them against the target first.
+`manifest`. To write, pass a graflo manifest with the schema and `mentions` to
+graflo's `write_record_graphs`, the function `write_cast` uses: it resolves
+them against the target first.
 
 | Status | Means |
 |---|---|
