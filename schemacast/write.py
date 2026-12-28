@@ -56,10 +56,11 @@ async def write_cast(
     upserts by identity, so writing the same cast twice leaves a database that
     upserts unchanged.
     """
+    from graflo.architecture.contract.manifest import GraphManifest
     from graflo.link.resolve import write_record_graphs
 
     return await write_record_graphs(
-        result.output.graph_schema,
+        GraphManifest(graph_schema=result.output.graph_schema),
         result.graphs,
         conn_conf,
         owned=owned,

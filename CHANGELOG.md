@@ -7,9 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-28
+
 ### Changed
 
-- Requires `graflo>=2.2.0`: a schema with `derived` or `member_of` vertex types is accepted.
+- Requires `graflo>=2.3.1`. A schema with `derived` or `member_of` vertex types is accepted.
+
+### Fixed
+
+- Writing a cast to a database works with graflo 2.3; 0.6.0 installed with it fails.
 
 ## [0.6.0] - 2026-12-16
 

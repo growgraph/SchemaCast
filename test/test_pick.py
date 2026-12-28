@@ -11,6 +11,7 @@ from typing import Any
 import pytest
 from click.testing import CliRunner
 from fastapi.testclient import TestClient
+from graflo.architecture.contract.manifest import GraphManifest
 from graflo.architecture.graph_types.container import GraphContainer
 from graflo.architecture.schema.document import Schema
 from graflo.connections.grafeo import GrafeoConfig
@@ -172,7 +173,7 @@ def test_a_picked_mention_resolves_to_its_candidates_key(make_client, tmp_path):
     conf = GrafeoConfig(path=tmp_path / "graph.grafeo")
     asyncio.run(
         write_container(
-            _schema(),
+            GraphManifest(graph_schema=_schema()),
             GraphContainer(
                 vertices={
                     "Customer": [{"account": "ACC-31", "name": "Jo Andersson"}],
